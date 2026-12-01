@@ -1,4 +1,4 @@
-﻿namespace SOA_CA2.Shared.Dtos.Tournament
+﻿namespace SOA_CA2.Shared.Dtos.Tournaments
 {
     public class TournamentDto
     {
