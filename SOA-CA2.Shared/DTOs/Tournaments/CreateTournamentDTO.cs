@@ -16,7 +16,5 @@ namespace SOA_CA2.Shared.DTOs.Tournaments
         public int MaxParticipants { get; set; }
 
         public int GameId { get; set; }
-
-        public int OrganiserId { get; set; }
     }
 }

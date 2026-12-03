@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SOA_CA2.Api.Services.Tournaments;
 using SOA_CA2.Shared.DTOs.Tournaments;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SOA_CA2.Api.Controllers;
 
@@ -36,28 +38,36 @@ public class TournamentsController : ControllerBase
     }
 
     // POST: api/v1/tournaments
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<TournamentDTO>> CreateTournament(CreateTournamentDTO dto)
     {
-        var created = await _service.CreateAsync(dto);
+        var created = await _service.CreateAsync(dto, GetPlayerId());
         if (created == null)
         {
-            return BadRequest("The game or organiser does not exist.");
+            return BadRequest("The game does not exist.");
         }
 
         return CreatedAtAction(nameof(GetTournament), new { id = created.Id }, created);
     }
 
     // PUT: api/v1/tournaments/5
+    [Authorize]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdateTournament(int id, UpdateTournamentDTO dto)
     {
-        var updated = await _service.UpdateAsync(id, dto);
-        if (!updated)
-        {
-            return NotFound();
-        }
+        var result = await _service.UpdateAsync(id, dto, GetPlayerId(), User.IsInRole("Admin"));
 
-        return NoContent();
+        return result switch
+        {
+            TournamentUpdateResult.NotFound => NotFound(),
+            TournamentUpdateResult.Forbidden => Forbid(),
+            _ => NoContent()
+        };
+    }
+
+    private int GetPlayerId()
+    {
+        return int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     }
 }

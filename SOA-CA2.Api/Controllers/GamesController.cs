@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SOA_CA2.Api.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SOA_CA2.Api.Controllers;
 
@@ -37,6 +38,7 @@ public class GamesController : ControllerBase
     }
 
     // PUT: api/v1/games/5
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> PutGame(int id, Game game)
     {
@@ -65,6 +67,7 @@ public class GamesController : ControllerBase
     }
 
     // POST: api/v1/games
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<Game>> PostGame(Game game)
     {
@@ -75,6 +78,7 @@ public class GamesController : ControllerBase
     }
 
     // DELETE: api/v1/games/5
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteGame(int id)
     {

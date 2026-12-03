@@ -7,6 +7,7 @@ Accept: application/json
 ### Create a game
 POST {{SOA_CA2.Api_HostAddress}}/api/v1/games
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 
 {
   "title": "CS2",
@@ -21,6 +22,7 @@ Accept: application/json
 ### Update a game
 PUT {{SOA_CA2.Api_HostAddress}}/api/v1/games/1
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 
 {
   "id": 1,
@@ -31,18 +33,19 @@ Content-Type: application/json
 
 ### Delete a game
 DELETE {{SOA_CA2.Api_HostAddress}}/api/v1/games/1
+Authorization: Bearer {{login.response.body.$.token}}
 
 ### Create a tournament
 POST {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 
 {
   "name": "1v1 tourny",
   "description": "1v1",
   "startDate": "2026-12-20T18:00:00",
   "maxParticipants": 16,
-  "gameId": 1,
-  "organiserId": 1
+  "gameId": 1
 }
 
 ### Get all tournaments
@@ -54,6 +57,7 @@ GET {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments/1
 ### Cancel a tournament (update)
 PUT {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments/1
 Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
 
 {
   "name": "1v1 tourny",
@@ -62,3 +66,38 @@ Content-Type: application/json
   "maxParticipants": 16,
   "status": "Cancelled"
 }
+
+### Register
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{ "gamertag": "dylan1", "email": "dylan1@test.com", "password": "Password123!" }
+
+### Login
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "dylan1@test.com", "password": "Password123!" }
+
+### Who am I?
+GET {{SOA_CA2.Api_HostAddress}}/api/v1/auth/me
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Create tournament without a token: expect 401
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments
+Content-Type: application/json
+
+{ "name": "No Auth Cup", "startDate": "2026-12-20T18:00:00", "maxParticipants": 8, "gameId": 1 }
+
+### Create tournament with a token
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{ "name": "Winter Cup", "startDate": "2026-12-20T18:00:00", "maxParticipants": 16, "gameId": 1 }
+
+### Wrong password: expect 401
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "dylan1@test.com", "password": "wrong" }
