@@ -6,7 +6,7 @@ namespace SOA_CA2.Api.Services.Tournaments
     {
         Task<List<TournamentDTO>> GetAllAsync();
         Task<TournamentDTO?> GetByIdAsync(int id);
-        Task<TournamentDTO?> CreateAsync(CreateTournamentDTO dto);
-        Task<bool> UpdateAsync(int id, UpdateTournamentDTO dto);
+        Task<TournamentDTO?> CreateAsync(CreateTournamentDTO dto, int organiserId);
+        Task<TournamentUpdateResult> UpdateAsync(int id, UpdateTournamentDTO dto, int playerId, bool isAdmin);
     }
 }

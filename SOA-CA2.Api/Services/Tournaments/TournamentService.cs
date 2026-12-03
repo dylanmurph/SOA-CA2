@@ -25,10 +25,9 @@ namespace SOA_CA2.Api.Services.Tournaments
             return tournament == null ? null : ToDTO(tournament);
         }
 
-        public async Task<TournamentDTO?> CreateAsync(CreateTournamentDTO dto)
+        public async Task<TournamentDTO?> CreateAsync(CreateTournamentDTO dto, int organiserId)
         {
-            if (!await _repository.GameExistsAsync(dto.GameId) ||
-                !await _repository.PlayerExistsAsync(dto.OrganiserId))
+            if (!await _repository.GameExistsAsync(dto.GameId))
             {
                 return null;
             }
@@ -40,7 +39,7 @@ namespace SOA_CA2.Api.Services.Tournaments
                 StartDate = dto.StartDate,
                 MaxParticipants = dto.MaxParticipants,
                 GameId = dto.GameId,
-                OrganiserId = dto.OrganiserId
+                OrganiserId = organiserId
             };
 
             await _repository.AddAsync(tournament);
@@ -49,12 +48,17 @@ namespace SOA_CA2.Api.Services.Tournaments
             return ToDTO(created!);
         }
 
-        public async Task<bool> UpdateAsync(int id, UpdateTournamentDTO dto)
+        public async Task<TournamentUpdateResult> UpdateAsync(int id, UpdateTournamentDTO dto, int playerId, bool isAdmin)
         {
             var tournament = await _repository.GetByIdAsync(id);
             if (tournament == null)
             {
-                return false;
+                return TournamentUpdateResult.NotFound;
+            }
+
+            if (!isAdmin && tournament.OrganiserId != playerId)
+            {
+                return TournamentUpdateResult.Forbidden;
             }
 
             tournament.Name = dto.Name;
@@ -64,7 +68,7 @@ namespace SOA_CA2.Api.Services.Tournaments
             tournament.Status = dto.Status;
 
             await _repository.SaveChangesAsync();
-            return true;
+            return TournamentUpdateResult.Updated;
         }
 
         private static TournamentDTO ToDTO(Tournament t)
