@@ -31,3 +31,34 @@ Content-Type: application/json
 
 ### Delete a game
 DELETE {{SOA_CA2.Api_HostAddress}}/api/v1/games/1
+
+### Create a tournament
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments
+Content-Type: application/json
+
+{
+  "name": "1v1 tourny",
+  "description": "1v1",
+  "startDate": "2026-12-20T18:00:00",
+  "maxParticipants": 16,
+  "gameId": 1,
+  "organiserId": 1
+}
+
+### Get all tournaments
+GET {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments
+
+### Get one tournament
+GET {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments/1
+
+### Cancel a tournament (update)
+PUT {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments/1
+Content-Type: application/json
+
+{
+  "name": "1v1 tourny",
+  "description": "1v1",
+  "startDate": "2026-12-20T18:00:00",
+  "maxParticipants": 16,
+  "status": "Cancelled"
+}
