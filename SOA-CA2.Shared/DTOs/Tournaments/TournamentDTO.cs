@@ -1,6 +1,6 @@
-﻿namespace SOA_CA2.Shared.Dtos.Tournaments
+﻿namespace SOA_CA2.Shared.DTOs.Tournaments
 {
-    public class TournamentDto
+    public class TournamentDTO
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
