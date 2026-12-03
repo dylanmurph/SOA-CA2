@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace SOA_CA2.Shared.Dtos.Tournaments
+namespace SOA_CA2.Shared.DTOs.Tournaments
 {
-    public class CreateTournamentDto
+    public class CreateTournamentDTO
     {
         [Required, StringLength(100)]
         public string Name { get; set; } = string.Empty;
