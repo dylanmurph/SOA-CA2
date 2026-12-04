@@ -74,6 +74,7 @@ Content-Type: application/json
 { "gamertag": "dylan1", "email": "dylan1@test.com", "password": "Password123!" }
 
 ### Login
+# @name login
 POST {{SOA_CA2.Api_HostAddress}}/api/v1/auth/login
 Content-Type: application/json
 
@@ -101,3 +102,39 @@ POST {{SOA_CA2.Api_HostAddress}}/api/v1/auth/login
 Content-Type: application/json
 
 { "email": "dylan1@test.com", "password": "wrong" }
+
+### Register a second player
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{ "gamertag": "player2", "email": "player2@test.com", "password": "Password123!" }
+
+### Login as player2
+# @name login2
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "player2@test.com", "password": "Password123!" }
+
+### player2 joins tournament 1
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments/1/registrations
+Authorization: Bearer {{login2.response.body.$.token}}
+
+### player2 joins again
+POST {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments/1/registrations
+Authorization: Bearer {{login2.response.body.$.token}}
+
+### Who has joined tournament 1
+GET {{SOA_CA2.Api_HostAddress}}/api/v1/tournaments/1/registrations
+
+### player2's registrations
+GET {{SOA_CA2.Api_HostAddress}}/api/v1/registrations/me
+Authorization: Bearer {{login2.response.body.$.token}}
+
+### dylan1 tries to withdraw player2
+DELETE {{SOA_CA2.Api_HostAddress}}/api/v1/registrations/1
+Authorization: Bearer {{login.response.body.$.token}}
+
+### player2 withdraws
+DELETE {{SOA_CA2.Api_HostAddress}}/api/v1/registrations/1
+Authorization: Bearer {{login2.response.body.$.token}}
