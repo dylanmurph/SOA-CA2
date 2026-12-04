@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using SOA_CA2.Shared.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace SOA_CA2.Shared.DTOs.Tournaments
 {
@@ -15,7 +16,6 @@ namespace SOA_CA2.Shared.DTOs.Tournaments
         [Range(2, 128)]
         public int MaxParticipants { get; set; }
 
-        [Required]
-        public string Status { get; set; } = "Open";
+        public TournamentStatus Status { get; set; } = TournamentStatus.Open;
     }
 }

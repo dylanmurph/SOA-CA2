@@ -1,4 +1,6 @@
-﻿namespace SOA_CA2.Shared.DTOs.Tournaments
+﻿using SOA_CA2.Shared.Enums;
+
+namespace SOA_CA2.Shared.DTOs.Tournaments
 {
     public class TournamentDTO
     {
@@ -7,7 +9,7 @@
         public string? Description { get; set; }
         public DateTime StartDate { get; set; }
         public int MaxParticipants { get; set; }
-        public string Status { get; set; } = string.Empty;
+        public TournamentStatus Status { get; set; }
         public int GameId { get; set; }
         public string GameTitle { get; set; } = string.Empty;
         public int OrganiserId { get; set; }

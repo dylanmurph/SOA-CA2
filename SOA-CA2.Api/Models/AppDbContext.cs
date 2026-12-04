@@ -27,6 +27,14 @@ namespace SOA_CA2.Api.Models
                 .WithMany(g => g.Tournaments)
                 .HasForeignKey(t => t.GameId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Player>()
+                .Property(p => p.Role)
+                .HasConversion<string>();
+
+            modelBuilder.Entity<Tournament>()
+                .Property(t => t.Status)
+                .HasConversion<string>();
         }
     }
 }

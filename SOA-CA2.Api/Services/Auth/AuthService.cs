@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using SOA_CA2.Api.Models;
 using SOA_CA2.Api.Repositories.Players;
 using SOA_CA2.Shared.DTOs.Auth;
+using SOA_CA2.Shared.Enums;
 
 namespace SOA_CA2.Api.Services.Auth
 {
@@ -31,7 +32,7 @@ namespace SOA_CA2.Api.Services.Auth
                 Gamertag = dto.Gamertag,
                 Email = dto.Email,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-                Role = "Player"
+                Role = PlayerRole.Player
             };
 
             await _players.AddAsync(player);
@@ -57,7 +58,7 @@ namespace SOA_CA2.Api.Services.Auth
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 new Claim(ClaimTypes.NameIdentifier, player.Id.ToString()),
                 new Claim(ClaimTypes.Name, player.Gamertag),
-                new Claim(ClaimTypes.Role, player.Role)
+                new Claim(ClaimTypes.Role, player.Role.ToString())
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));

@@ -3,6 +3,7 @@ using SOA_CA2.Api.Services.Tournaments;
 using SOA_CA2.Shared.DTOs.Tournaments;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using SOA_CA2.Shared.Enums;
 
 namespace SOA_CA2.Api.Controllers;
 
@@ -56,7 +57,7 @@ public class TournamentsController : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> UpdateTournament(int id, UpdateTournamentDTO dto)
     {
-        var result = await _service.UpdateAsync(id, dto, GetPlayerId(), User.IsInRole("Admin"));
+        var result = await _service.UpdateAsync(id, dto, GetPlayerId(), User.IsInRole(nameof(PlayerRole.Admin)));
 
         return result switch
         {

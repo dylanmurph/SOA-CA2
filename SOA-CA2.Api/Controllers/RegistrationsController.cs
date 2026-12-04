@@ -1,8 +1,9 @@
-﻿using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SOA_CA2.Api.Services.Registrations;
 using SOA_CA2.Shared.DTOs.Registrations;
+using SOA_CA2.Shared.Enums;
+using System.Security.Claims;
 
 namespace SOA_CA2.Api.Controllers;
 
@@ -70,7 +71,7 @@ public class RegistrationsController : ControllerBase
     [HttpDelete("registrations/{id:int}")]
     public async Task<IActionResult> Withdraw(int id)
     {
-        var error = await _service.WithdrawAsync(id, GetPlayerId(), User.IsInRole("Admin"));
+        var error = await _service.WithdrawAsync(id, GetPlayerId(), User.IsInRole(nameof(PlayerRole.Admin)));
 
         if (error == null)
         {

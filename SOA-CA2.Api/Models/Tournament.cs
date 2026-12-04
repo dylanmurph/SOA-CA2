@@ -1,4 +1,6 @@
-﻿namespace SOA_CA2.Api.Models
+﻿using SOA_CA2.Shared.Enums;
+
+namespace SOA_CA2.Api.Models
 {
     public class Tournament
     {
@@ -7,7 +9,7 @@
         public string? Description { get; set; }
         public DateTime StartDate { get; set; }
         public int MaxParticipants { get; set; }
-        public string Status { get; set; } = "Open";
+        public TournamentStatus Status { get; set; } = TournamentStatus.Open;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public int GameId { get; set; }
