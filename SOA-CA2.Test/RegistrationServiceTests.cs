@@ -25,8 +25,11 @@ namespace SOA_CA2.Test.Services
                 Id = 1,
                 Name = "Test Tournament 1",
                 MaxParticipants = 16,
+                StartDate = DateTime.UtcNow.AddDays(7),
+                Status = TournamentStatus.Open,
+                GameId = 1,
+                Game = new Game { Id = 1, Title = "Test Game 1" },
                 OrganiserId = 5,
-                Game = new Game { Title = "Test Game 1" },
                 Organiser = new Player { Id = 5, Gamertag = "DylanTest 1" }
             };
         }
