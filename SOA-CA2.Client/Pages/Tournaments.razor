@@ -1,0 +1,46 @@
+﻿@page "/tournaments"
+
+<PageTitle>Tournaments</PageTitle>
+
+<h1>Tournaments</h1>
+
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+else if (tournaments == null)
+{
+    <p><em>Loading...</em></p>
+}
+else if (tournaments.Count == 0)
+{
+    <div class="alert alert-info">No tournaments yet.</div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Game</th>
+                <th>Organiser</th>
+                <th>Starts</th>
+                <th>Status</th>
+                <th>Spots left</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in tournaments)
+            {
+                <tr>
+                    <td>@t.Name</td>
+                    <td>@t.GameTitle</td>
+                    <td>@t.OrganiserGamertag</td>
+                    <td>@t.StartDate.ToString("dd MMM yyyy HH:mm")</td>
+                    <td><span class="badge bg-secondary">@t.Status</span></td>
+                    <td>@t.SpotsLeft / @t.MaxParticipants</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
