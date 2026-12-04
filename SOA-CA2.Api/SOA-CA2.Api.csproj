@@ -28,8 +28,4 @@
     <ProjectReference Include="..\SOA-CA2.Shared\SOA-CA2.Shared.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
 </Project>
