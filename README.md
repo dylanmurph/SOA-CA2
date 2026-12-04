@@ -2,7 +2,7 @@
 
 This is a basic organiser for running any kind of 1v1 tournament. Users can register, log in, create tournaments, and join or withdraw from tournaments. Admins can manage games and all tournaments. Organisers can manage their own tournaments.
 
-**Live API:** https://soa-ca2-dylan-api-dth7g2aqc9dbejfm.norwayeast-01.azurewebsites.net/
+**Live API:** https://soa-ca2-dylan-api-dth7g2aqc9dbejfm.norwayeast-01.azurewebsites.net/api/v1
 
 ## Architecture
 - **SOA-CA2.Api** | controllers / services / repositories / database
@@ -12,7 +12,7 @@ This is a basic organiser for running any kind of 1v1 tournament. Users can regi
 - **Tables:** Games, Players, Tournaments, Registrations
 - **Auth:** JWT bearer tokens, BCrypt password hashing, Player/Admin roles
 
-## Endpoints (`/api/v1`)
+## Endpoints
 | Method | Route | Auth |
 |---|---|---|
 | POST | `/auth/register` | - |
