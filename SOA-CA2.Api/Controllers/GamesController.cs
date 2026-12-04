@@ -88,6 +88,11 @@ public class GamesController : ControllerBase
             return NotFound();
         }
 
+        if (await _context.Tournaments.AnyAsync(t => t.GameId == id))
+        {
+            return Conflict("This game has tournaments and can't be deleted.");
+        }
+
         _context.Games.Remove(game);
         await _context.SaveChangesAsync();
 

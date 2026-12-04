@@ -176,7 +176,7 @@ namespace SOA_CA2.Api.Migrations
                     b.HasOne("SOA_CA2.Api.Models.Game", "Game")
                         .WithMany("Tournaments")
                         .HasForeignKey("GameId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("SOA_CA2.Api.Models.Player", "Organiser")
