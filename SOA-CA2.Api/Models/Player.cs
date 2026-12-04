@@ -1,4 +1,6 @@
-﻿namespace SOA_CA2.Api.Models
+﻿using SOA_CA2.Shared.Enums;
+
+namespace SOA_CA2.Api.Models
 {
     public class Player
     {
@@ -6,7 +8,7 @@
         public string Gamertag { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string PasswordHash { get; set; } = string.Empty;
-        public string Role { get; set; } = "Player";
+        public PlayerRole Role { get; set; } = PlayerRole.Player;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public ICollection<Tournament> OrganisedTournaments { get; set; } = new List<Tournament>();

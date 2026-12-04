@@ -2,6 +2,7 @@
 using SOA_CA2.Api.Repositories.Registrations;
 using SOA_CA2.Api.Repositories.Tournaments;
 using SOA_CA2.Shared.DTOs.Registrations;
+using SOA_CA2.Shared.Enums;
 
 namespace SOA_CA2.Api.Services.Registrations
 {
@@ -41,7 +42,7 @@ namespace SOA_CA2.Api.Services.Registrations
             if (tournament == null)
                 return ("Tournament not found.", null);
 
-            if (tournament.Status != "Open")
+            if (tournament.Status != TournamentStatus.Open)
                 return ("This tournament is not open for registration.", null);
 
             if (tournament.StartDate <= DateTime.UtcNow)

@@ -42,7 +42,7 @@ namespace SOA_CA2.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Games");
+                    b.ToTable("Games", (string)null);
                 });
 
             modelBuilder.Entity("SOA_CA2.Api.Models.Player", b =>
@@ -80,7 +80,7 @@ namespace SOA_CA2.Api.Migrations
                     b.HasIndex("Gamertag")
                         .IsUnique();
 
-                    b.ToTable("Players");
+                    b.ToTable("Players", (string)null);
                 });
 
             modelBuilder.Entity("SOA_CA2.Api.Models.Registration", b =>
@@ -106,7 +106,7 @@ namespace SOA_CA2.Api.Migrations
 
                     b.HasIndex("TournamentId");
 
-                    b.ToTable("Registrations");
+                    b.ToTable("Registrations", (string)null);
                 });
 
             modelBuilder.Entity("SOA_CA2.Api.Models.Tournament", b =>
@@ -149,7 +149,7 @@ namespace SOA_CA2.Api.Migrations
 
                     b.HasIndex("OrganiserId");
 
-                    b.ToTable("Tournaments");
+                    b.ToTable("Tournaments", (string)null);
                 });
 
             modelBuilder.Entity("SOA_CA2.Api.Models.Registration", b =>
